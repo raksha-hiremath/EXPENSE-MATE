@@ -30,10 +30,37 @@ const expenseSchema = new mongoose.Schema(
     date: {
       type: Date,
       default: Date.now
+    },
+
+    recurringExpense: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'RecurringExpense',
+      default: null
+    },
+
+    recurringOccurrenceDate: {
+      type: Date,
+      default: null
     }
   },
   {
     timestamps: true
+  }
+);
+
+// Prevent the same recurring rule from generating
+// the same expense occurrence more than once.
+expenseSchema.index(
+  {
+    recurringExpense: 1,
+    recurringOccurrenceDate: 1
+  },
+  {
+    unique: true,
+    partialFilterExpression: {
+      recurringExpense: { $type: 'objectId' },
+      recurringOccurrenceDate: { $type: 'date' }
+    }
   }
 );
 

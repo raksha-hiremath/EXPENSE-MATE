@@ -1,0 +1,531 @@
+
+/* =====================================
+   EXPENSEMATE - SAVINGS GOALS
+   AND RECURRING EXPENSES
+===================================== */
+
+.savings-page,
+.recurring-page {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 24px 60px;
+  color: #211A16;
+}
+
+/* PAGE HEADERS */
+
+.savings-header,
+.recurring-header {
+  margin-bottom: 32px;
+}
+
+.savings-eyebrow,
+.recurring-eyebrow {
+  color: #C96F32;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.savings-header h1,
+.recurring-header h1 {
+  font-size: clamp(28px, 4vw, 38px);
+  font-weight: 750;
+  margin: 0 0 10px;
+  color: #211A16;
+}
+
+.savings-header p,
+.recurring-header p {
+  color: #78685E;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* MESSAGES */
+
+.savings-message,
+.recurring-message {
+  padding: 13px 16px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+.error-message {
+  color: #9D2929;
+  background: #FCE8E6;
+  border: 1px solid #F2C5C0;
+}
+
+.success-message {
+  color: #27633C;
+  background: #E8F4EA;
+  border: 1px solid #C5E2CB;
+}
+
+/* SUMMARY CARDS */
+
+.savings-summary,
+.recurring-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 32px;
+}
+
+.savings-summary-card,
+.recurring-summary-card {
+  background: #FFFCF7;
+  border: 1px solid #EDE2D5;
+  border-radius: 16px;
+  padding: 23px;
+  box-shadow: 0 4px 15px rgba(49, 32, 21, 0.04);
+}
+
+.savings-summary-card span,
+.recurring-summary-card span {
+  display: block;
+  color: #88786C;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.savings-summary-card strong,
+.recurring-summary-card strong {
+  display: block;
+  color: #593A2A;
+  font-size: 25px;
+  font-weight: 750;
+}
+
+/* FORM SECTIONS */
+
+.savings-form-section,
+.recurring-form-section {
+  background: #FFFCF7;
+  border: 1px solid #EDE2D5;
+  border-radius: 18px;
+  padding: 28px;
+  margin-bottom: 35px;
+  box-shadow: 0 4px 15px rgba(49, 32, 21, 0.04);
+}
+
+.savings-section-heading,
+.recurring-section-heading {
+  margin-bottom: 23px;
+}
+
+.savings-section-heading h2,
+.recurring-section-heading h2 {
+  color: #35251C;
+  font-size: 21px;
+  margin: 0 0 7px;
+}
+
+.savings-section-heading p,
+.recurring-section-heading p {
+  color: #88786C;
+  font-size: 13px;
+  margin: 0;
+}
+
+/* FORMS */
+
+.savings-form,
+.recurring-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.savings-form-grid,
+.recurring-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.savings-field,
+.recurring-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.savings-field label,
+.recurring-field label {
+  color: #49362A;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.savings-field input,
+.recurring-field input,
+.recurring-field select {
+  width: 100%;
+  min-width: 0;
+  padding: 13px 14px;
+  border: 1px solid #E2D5C8;
+  border-radius: 9px;
+  background: #FFFCF7;
+  color: #211A16;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.savings-field input:focus,
+.recurring-field input:focus,
+.recurring-field select:focus {
+  border-color: #C96F32;
+  box-shadow: 0 0 0 3px rgba(201, 111, 50, 0.12);
+}
+
+.savings-field input::placeholder,
+.recurring-field input::placeholder {
+  color: #AA9B90;
+}
+
+/* PRIMARY BUTTONS */
+
+.savings-submit-btn,
+.recurring-submit-btn {
+  align-self: flex-start;
+  padding: 13px 23px;
+  border: none;
+  border-radius: 9px;
+  background: #593A2A;
+  color: #FFFCF7;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.savings-submit-btn:hover,
+.recurring-submit-btn:hover {
+  background: #A95020;
+  transform: translateY(-1px);
+}
+
+.savings-submit-btn:disabled,
+.recurring-submit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* SAVINGS GOALS LIST */
+
+.savings-goals-section,
+.recurring-list-section {
+  margin-top: 30px;
+}
+
+.savings-goals-section > h2,
+.recurring-list-section > h2 {
+  color: #35251C;
+  font-size: 22px;
+  margin-bottom: 20px;
+}
+
+.savings-goals-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.savings-goal-card {
+  background: #FFFCF7;
+  border: 1px solid #EDE2D5;
+  border-radius: 16px;
+  padding: 23px;
+  box-shadow: 0 4px 15px rgba(49, 32, 21, 0.04);
+}
+
+.savings-goal-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.savings-goal-top h3 {
+  color: #35251C;
+  font-size: 18px;
+  margin: 0 0 7px;
+}
+
+.savings-target-date {
+  color: #958477;
+  font-size: 12px;
+}
+
+.savings-delete-btn,
+.recurring-delete-btn {
+  border: 1px solid #E8C9BE;
+  background: #FFF5F1;
+  color: #A3422C;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.savings-delete-btn:hover,
+.recurring-delete-btn:hover {
+  background: #FBE4DC;
+}
+
+.savings-progress-info {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+  font-size: 13px;
+}
+
+.savings-progress-info strong {
+  color: #593A2A;
+}
+
+.savings-progress-track {
+  width: 100%;
+  height: 10px;
+  background: #EEE5DB;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.savings-progress-fill {
+  height: 100%;
+  background: #C96F32;
+  border-radius: 20px;
+  transition: width 0.3s ease;
+}
+
+.savings-progress-labels {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: #88786C;
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+.savings-contribution {
+  display: flex;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.savings-contribution input {
+  flex: 1;
+  min-width: 0;
+  padding: 11px;
+  border: 1px solid #E2D5C8;
+  border-radius: 8px;
+  outline: none;
+}
+
+.savings-contribution input:focus {
+  border-color: #C96F32;
+}
+
+.savings-contribution button {
+  padding: 11px 15px;
+  border: none;
+  border-radius: 8px;
+  background: #593A2A;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.savings-contribution button:hover {
+  background: #A95020;
+}
+
+/* RECURRING EXPENSE LIST */
+
+.recurring-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.recurring-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 22px 24px;
+  background: #FFFCF7;
+  border: 1px solid #EDE2D5;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(49, 32, 21, 0.04);
+}
+
+.recurring-card-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.recurring-card-main h3 {
+  color: #35251C;
+  font-size: 17px;
+  margin: 0 0 7px;
+}
+
+.recurring-card-details {
+  color: #88786C;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.recurring-card-amount {
+  color: #593A2A;
+  font-size: 20px;
+  font-weight: 750;
+  margin-top: 8px;
+}
+
+.recurring-card-bottom {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.recurring-card-status {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.recurring-status-active {
+  color: #27633C;
+  background: #E8F4EA;
+}
+
+.recurring-status-paused {
+  color: #8B5B24;
+  background: #F8EDDC;
+}
+
+.recurring-card-actions {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.recurring-toggle-btn {
+  padding: 9px 13px;
+  border: 1px solid #D9C5B3;
+  border-radius: 8px;
+  background: #F8F0E7;
+  color: #593A2A;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.recurring-toggle-btn:hover {
+  background: #EFE0D0;
+}
+
+/* EMPTY STATES */
+
+.savings-empty,
+.recurring-empty {
+  padding: 35px 20px;
+  text-align: center;
+  color: #88786C;
+  background: #FFFCF7;
+  border: 1px dashed #DCCBBB;
+  border-radius: 14px;
+  font-size: 14px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+  .savings-page,
+  .recurring-page {
+    padding: 28px 16px 45px;
+  }
+
+  .savings-summary,
+  .recurring-summary {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .savings-summary-card,
+  .recurring-summary-card {
+    padding: 18px;
+  }
+
+  .savings-form-section,
+  .recurring-form-section {
+    padding: 21px 17px;
+  }
+
+  .savings-goals-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .recurring-card {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 19px;
+  }
+
+  .recurring-card-actions {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .savings-form-grid,
+  .recurring-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .savings-contribution {
+    flex-direction: column;
+  }
+
+  .savings-contribution button {
+    width: 100%;
+  }
+
+  .savings-submit-btn,
+  .recurring-submit-btn {
+    width: 100%;
+  }
+
+  .savings-goal-card {
+    padding: 18px;
+  }
+
+  .savings-goal-top {
+    flex-direction: column;
+  }
+
+  .savings-progress-info,
+  .savings-progress-labels {
+    font-size: 11px;
+  }
+}

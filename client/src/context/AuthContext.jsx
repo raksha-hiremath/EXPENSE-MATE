@@ -35,6 +35,20 @@ export const AuthProvider = ({ children }) => {
     return data;
   };
 
+  // Login using a verified Firebase phone authentication token
+  const phoneLogin = async (idToken, name = '') => {
+    const data = await apiRequest('/users/phone-login', {
+      method: 'POST',
+      body: JSON.stringify({ idToken, name })
+    });
+
+    localStorage.setItem('token', data.token);
+    localStorage.setItem('user', JSON.stringify(data.user));
+    setUser(data.user);
+
+    return data;
+  };
+
   const logout = () => {
     localStorage.removeItem('token');
     localStorage.removeItem('user');
@@ -42,7 +56,9 @@ export const AuthProvider = ({ children }) => {
   };
 
   return (
-    <AuthContext.Provider value={{ user, login, register, logout }}>
+    <AuthContext.Provider
+      value={{ user, login, register, phoneLogin, logout }}
+    >
       {children}
     </AuthContext.Provider>
   );

@@ -2,7 +2,7 @@
 const User = require('../models/User');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
-
+const adminAuth = require('../config/firebaseAdmin');
 // REGISTER A NEW USER
 const registerUser = async (req, res) => {
   try {
@@ -121,7 +121,70 @@ const loginUser = async (req, res) => {
   }
 };
 
+
+// LOGIN OR REGISTER USING FIREBASE PHONE AUTHENTICATION
+const phoneLogin = async (req, res) => {
+  try {
+    const { idToken, name } = req.body;
+
+    if (!idToken) {
+      return res.status(400).json({
+        message: 'Firebase ID token is required'
+      });
+    }
+
+    // Verify the Firebase ID token
+    const decodedToken = await adminAuth.verifyIdToken(idToken);
+
+    const phoneNumber = decodedToken.phone_number;
+
+    if (!phoneNumber) {
+      return res.status(401).json({
+        message: 'Verified phone number not found'
+      });
+    }
+
+    // Find an existing account using the verified phone number
+    let user = await User.findOne({ phoneNumber });
+
+    // Create an account if this phone number is new
+    if (!user) {
+      user = await User.create({
+        name: name?.trim() || 'ExpenseMate User',
+        phoneNumber,
+        phoneVerified: true
+      });
+    }
+
+    // Generate the existing ExpenseMate JWT
+    const token = jwt.sign(
+      { id: user._id },
+      process.env.JWT_SECRET,
+      { expiresIn: '7d' }
+    );
+
+    return res.status(200).json({
+      message: 'Phone login successful',
+      token,
+      user: {
+        id: user._id,
+        name: user.name,
+        email: user.email || null,
+        phoneNumber: user.phoneNumber
+      }
+    });
+
+  } catch (error) {
+    console.error('Phone login error:', error);
+
+    return res.status(401).json({
+      message: 'Phone authentication failed'
+    });
+  }
+};
+
 module.exports = {
   registerUser,
-  loginUser
+  loginUser,
+  phoneLogin
 };

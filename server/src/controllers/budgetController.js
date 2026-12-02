@@ -6,14 +6,18 @@ const setBudget = async (req, res) => {
   try {
     const { amount, month, year } = req.body;
 
+    const budgetAmount = Number(amount);
+    const budgetMonth = Number(month);
+    const budgetYear = Number(year);
+
     if (
-      !Number.isFinite(Number(amount)) ||
-      Number(amount) <= 0 ||
-      !Number.isInteger(Number(month)) ||
-      Number(month) < 1 ||
-      Number(month) > 12 ||
-      !Number.isInteger(Number(year)) ||
-      Number(year) < 2000
+      !Number.isFinite(budgetAmount) ||
+      budgetAmount <= 0 ||
+      !Number.isInteger(budgetMonth) ||
+      budgetMonth < 1 ||
+      budgetMonth > 12 ||
+      !Number.isInteger(budgetYear) ||
+      budgetYear < 2000
     ) {
       return res.status(400).json({
         message: 'Please provide a valid amount, month and year'
@@ -23,11 +27,13 @@ const setBudget = async (req, res) => {
     const budget = await Budget.findOneAndUpdate(
       {
         user: req.user.id,
-        month: Number(month),
-        year: Number(year)
+        month: budgetMonth,
+        year: budgetYear
       },
       {
-        amount: Number(amount)
+        $set: {
+          amount: budgetAmount
+        }
       },
       {
         new: true,
@@ -37,12 +43,18 @@ const setBudget = async (req, res) => {
       }
     );
 
-    res.status(200).json({
+    return res.status(200).json({
       message: 'Budget saved successfully',
       budget
     });
+
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    console.error('Set Budget Error:', error);
+
+    return res.status(500).json({
+      message: 'Unable to save budget',
+      error: error.message
+    });
   }
 };
 
@@ -52,13 +64,23 @@ const getBudgets = async (req, res) => {
   try {
     const budgets = await Budget.find({
       user: req.user.id
-    }).sort({ year: -1, month: -1 });
+    }).sort({
+      year: -1,
+      month: -1
+    });
 
-    res.status(200).json(budgets);
+    return res.status(200).json(budgets);
+
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    console.error('Get Budgets Error:', error);
+
+    return res.status(500).json({
+      message: 'Unable to fetch budgets',
+      error: error.message
+    });
   }
 };
+
 
 module.exports = {
   setBudget,
