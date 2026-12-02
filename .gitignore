@@ -10,3 +10,6 @@ build/
 *.log
 .postman/
 postman/globals/
+# Firebase private credentials
+server/serviceAccountKey.json
+server/serviceAccountKey.json.json
